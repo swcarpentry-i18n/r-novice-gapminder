@@ -33,7 +33,7 @@ La mayoría de las personas tienden a organizar sus proyectos de la siguiente ma
 
 ! [] (fig/bad_layout.png) {alt='Captura de pantalla del administrador de archivos que demuestra una mala organización del proyecto'}
 
-Hay muchas razones por las que debemos_SIEMPRE_ evitar esto:
+Hay muchas razones por las que debemo&#x73;_&#x53;IEMPRE_ evitar esto:
 
 1. Es muy difícil saber qué versión de sus datos es
   la original y cuál es la modificada;
