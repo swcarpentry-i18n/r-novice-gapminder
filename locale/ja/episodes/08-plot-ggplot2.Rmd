@@ -38,14 +38,14 @@ built from the same set of components: a **data set**,
 - **Data sets** are the data that you, the user, provide.
 
 - **Mapping aesthetics** are what connect the data to the graphics.
- They tell ggplot2 how to use your data to affect how the graph looks,
- such as changing what is plotted on the X or Y axis, or the size or
- color of different data points.
+  They tell ggplot2 how to use your data to affect how the graph looks,
+  such as changing what is plotted on the X or Y axis, or the size or
+  color of different data points.
 
 - **Layers** are the actual graphical output from ggplot2. Layers
- determine what kinds of plot are shown (scatterplot, histogram, etc.),
- the coordinate system used (rectangular, polar, others), and other
- important aspects of the plot. このアイディアは、Photoshop、Illustrator、Inkscapeなどの画像編集ソフトを使用する場面でお馴染みかもしれません。
+  determine what kinds of plot are shown (scatterplot, histogram, etc.),
+  the coordinate system used (rectangular, polar, others), and other
+  important aspects of the plot. このアイディアは、Photoshop、Illustrator、Inkscapeなどの画像編集ソフトを使用する場面でお馴染みかもしれません。
 
 Let's start off building an example using the gapminder data from earlier.
 The most basic function is `ggplot`, which lets R know that we're
@@ -122,8 +122,7 @@ ggplot(data = gapminder, mapping = aes(x = year, y = lifeExp)) + geom_point()
 
 ## チャレンジ２
 
-チャレンジ ２ 先の例題とチャレンジでは、`aes` 関数を使用して、各点の x と y の位置について散布図 geom を指定しました。
-修正できるもう1つのエステティック属性は、点の色です。 先のチャレンジのコードを修正して、“continent” 列で点に色付けして下さい。 データにどはどのような傾向が見られますか？ それらの傾向は、あなたが期待したものですか？
+チャレンジ ２ 先の例題とチャレンジでは、`aes` 関数を使用して、各点の x と y の位置について散布図 geom を指定しました。修正できるもう1つのエステティック属性は、点の色です。先のチャレンジのコードを修正して、“continent” 列で点に色付けして下さい。データにどはどのような傾向が見られますか？それらの傾向は、あなたが期待したものですか？
 
 :::::::::::::::  solution
 
@@ -145,8 +144,7 @@ ggplot(data = gapminder, mapping = aes(x = year, y = lifeExp, color=continent)) 
 
 ## レイヤー
 
-散布図を使用することは、時間経過による変化を視覚化するのに、おそらく最適ではありません。
-代わりに、データを線グラフとして可視化するようggplotに指示しましょう。
+散布図を使用することは、時間経過による変化を視覚化するのに、おそらく最適ではありません。代わりに、データを線グラフとして可視化するようggplotに指示しましょう。
 
 ```{r lifeExp-line}
 ggplot(data = gapminder, mapping = aes(x=year, y=lifeExp, color=continent)) +
@@ -164,7 +162,7 @@ ggplot(data = gapminder, mapping = aes(x=year, y=lifeExp, group=country, color=c
 
 by エステティックを追加し、各国ごとに線を描くよう`ggplot`に指示します。
 
-しかし、線と点の両方をプロット上に視覚化したい場合はどうすればよいでしょうか？ プロットに別のレイヤーを追加するだけです。
+しかし、線と点の両方をプロット上に視覚化したい場合はどうすればよいでしょうか？プロットに別のレイヤーを追加するだけです。
 
 ```{r lifeExp-line-point}
 ggplot(data = gapminder, mapping = aes(x=year, y=lifeExp, group=country, color=continent)) +
@@ -180,7 +178,7 @@ ggplot(data = gapminder, mapping = aes(x=year, y=lifeExp, group=country)) +
   geom_line(mapping = aes(color=continent)) + geom_point()
 ```
 
-この例では、 color エステティックマッピングが、`ggplot`のグローバルプロットオプションから`geom_line`レイヤーに移動されたため、 点には色が適用されなくなりました。 これで、点が線の上に描画されていることがわかります。
+この例では、 color エステティックマッピングが、`ggplot`のグローバルプロットオプションから`geom_line`レイヤーに移動されたため、 点には色が適用されなくなりました。これで、点が線の上に描画されていることがわかります。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
@@ -213,7 +211,7 @@ ggplot(data = gapminder, mapping = aes(x=year, y=lifeExp, group=country)) +
 
 ## 変換と統計
 
-ggplot2を使用すると、統計モデルをデータに適用することが容易になります。 デモのために、最初の例に戻ります。
+ggplot2を使用すると、統計モデルをデータに適用することが容易になります。デモのために、最初の例に戻ります。
 
 ```{r lifeExp-vs-gdpPercap-scatter3, message=FALSE}
 ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) +
@@ -238,7 +236,7 @@ The `scale_x_log10` function applied a transformation to the coordinate system o
 
 ## ヒントのリマインダ：エステティック属性に、マッピングの代わりに値を設定する
 
-`geom_point(alpha = 0.5)`を使用したことに注目してください。 先のヒントで触れたように、`aes()`関数以外の設定を使用すると、この値がすべての点で使用されます。 この場合、この値が必要です。しかし、他のエステティック設定と同様に、 alpha はデータ内の変数にマッピングすることもできます。 たとえば、`geom_point(aes(alpha = continent))`を使用して、各大陸に異なる透明度を与えることができます。
+`geom_point(alpha = 0.5)`を使用したことに注目してください。先のヒントで触れたように、`aes()`関数以外の設定を使用すると、この値がすべての点で使用されます。この場合、この値が必要です。しかし、他のエステティック設定と同様に、 alpha はデータ内の変数にマッピングすることもできます。たとえば、`geom_point(aes(alpha = continent))`を使用して、各大陸に異なる透明度を与えることができます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -291,7 +289,7 @@ ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) +
 
 ## チャレンジ 4b
 
-点を異なる形にし、また大陸毎に色分けと傾向線の描画をするために、 チャレンジ4aの回答を変更して下さい。  ヒント：color引数は、aes関数内で使用することができます。
+点を異なる形にし、また大陸毎に色分けと傾向線の描画をするために、 チャレンジ4aの回答を変更して下さい。ヒント：color引数は、aes関数内で使用することができます。
 
 :::::::::::::::  solution
 
@@ -315,7 +313,7 @@ ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp, color = conti
 
 ## 複数パネルの図
 
-先の例では、すべての国の平均余命の変化を1つのプロットで視覚化しました。 一方、 facet パネルのレイヤーを追加することで、複数のパネルに分割することができます。
+先の例では、すべての国の平均余命の変化を1つのプロットで視覚化しました。一方、 facet パネルのレイヤーを追加することで、複数のパネルに分割することができます。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
@@ -337,13 +335,13 @@ ggplot(data = americas, mapping = aes(x = year, y = lifeExp)) +
   theme(axis.text.x = element_text(angle = 45))
 ```
 
-`facet_wrap`レイヤーは引数として“formula”をとり、チルダ(~)で表記されます。 これは、gapminderデータセットのcountry列にある各々の一意な値のパネルを描画するようRに指示します。
+`facet_wrap`レイヤーは引数として“formula”をとり、チルダ(~)で表記されます。これは、gapminderデータセットのcountry列にある各々の一意な値のパネルを描画するようRに指示します。
 
 ## テキストの変更
 
 分析結果の発表に向けてこの図を整理するにあたり、いくつかのテキスト要素を変更する必要があります。 x軸はあまりにも雑然としており、y軸はデータフレームの列名ではなく、“Life expectancy”と読み替えるべきです。
 
-これを行うには、いくつかのレイヤーを追加する必要があります。 theme レイヤーは、軸テキストと全体のテキストサイズを制御します。 軸、プロットタイトル、および任意の凡例のラベルは、`labs`関数を使用して設定できます。 凡例のタイトルは、`aes`関数で使用したものと同じ名前を設定します。 したがって、color凡例のタイトルは`color = "Continent"`を用いて設定され、 fill凡例のタイトルは`fill = "任意のタイトル"`を使用して設定されます。
+これを行うには、いくつかのレイヤーを追加する必要があります。 theme レイヤーは、軸テキストと全体のテキストサイズを制御します。軸、プロットタイトル、および任意の凡例のラベルは、`labs`関数を使用して設定できます。凡例のタイトルは、`aes`関数で使用したものと同じ名前を設定します。したがって、color凡例のタイトルは`color = "Continent"`を用いて設定され、 fill凡例のタイトルは`fill = "任意のタイトル"`を使用して設定されます。
 
 ```{r theme}
 ggplot(data = americas, mapping = aes(x = year, y = lifeExp, color=continent)) +
@@ -359,7 +357,7 @@ ggplot(data = americas, mapping = aes(x = year, y = lifeExp, color=continent)) +
 
 ## プロットのエクスポート
 
-`ggsave()`関数を使用すると、ggplotで作成したプロットをエクスポートすることができます。 出版、公開のための高品質グラフィックを作成するために、 適切な引数（`width`、`height`、および`dpi`）を調整してプロットの寸法と解像度を指定できます。 上記のように、そのプロットを保存するには、最初にそのプロットを変数`lifeExp_plot`に割り当て、 `ggsave`にそのプロットを`png`形式で`results`というディレクトリに保存するよう指示します。 （作業ディレクトリに'results /'フォルダがあることを確認してください。）
+`ggsave()`関数を使用すると、ggplotで作成したプロットをエクスポートすることができます。出版、公開のための高品質グラフィックを作成するために、 適切な引数（`width`、`height`、および`dpi`）を調整してプロットの寸法と解像度を指定できます。上記のように、そのプロットを保存するには、最初にそのプロットを変数`lifeExp_plot`に割り当て、 `ggsave`にそのプロットを`png`形式で`results`というディレクトリに保存するよう指示します。（作業ディレクトリに'results /'フォルダがあることを確認してください。）
 
 ```{r directory-check, echo=FALSE}
 if (!dir.exists("results")) {
@@ -381,7 +379,7 @@ lifeExp_plot <- ggplot(data = americas, mapping = aes(x = year, y = lifeExp, col
 ggsave(filename = "results/lifeExp.png", plot = lifeExp_plot, width = 12, height = 10, dpi = 300, units = "cm")
 ```
 
-`ggsave`には素晴らしい点が二つあります。 一つ目は、最後のプロットがデフォルトになるので、`plot`引数を省略すると、`ggplot`で作成した最後のプロットが自動的に保存されることです。 二つ目は、ファイル名に指定したファイル拡張子（例：`.png`または`.pdf`）からプロットを保存するフォーマットを決定しようとします。 必要な場合は、`device`引数に明示的にフォーマットを指定できます。
+`ggsave`には素晴らしい点が二つあります。一つ目は、最後のプロットがデフォルトになるので、`plot`引数を省略すると、`ggplot`で作成した最後のプロットが自動的に保存されることです。二つ目は、ファイル名に指定したファイル拡張子（例：`.png`または`.pdf`）からプロットを保存するフォーマットを決定しようとします。必要な場合は、`device`引数に明示的にフォーマットを指定できます。
 
 This is a taste of what you can do with ggplot2. RStudio provides a
 really useful [cheat sheet][cheat] of the different layers available, and more
