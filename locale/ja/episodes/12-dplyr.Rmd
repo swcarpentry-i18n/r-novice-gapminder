@@ -32,7 +32,7 @@ mean(gapminder$gdpPercap[gapminder$continent == "Americas"])
 mean(gapminder$gdpPercap[gapminder$continent == "Asia"])
 ```
 
-でも、これはあまり おススメ ではありません。繰り返しがかなりあるからです。 繰り返し作業は、時間を食います。そして、嫌なバグを起こる原因にもなりえます。
+でも、これはあまり おススメ ではありません。繰り返しがかなりあるからです。繰り返し作業は、時間を食います。そして、嫌なバグを起こる原因にもなりえます。
 
 ## `dplyr` パッケージ
 
@@ -73,7 +73,7 @@ library("dplyr")
 
 ## select() の使用
 
-例えば、 データフレームにある、いくつかの変数だけを使って進めたい場合、 使えるかもしれないのは、`select()` 関数です。 これを使えば、選択した変数だけをキープすることができます。
+例えば、 データフレームにある、いくつかの変数だけを使って進めたい場合、 使えるかもしれないのは、`select()` 関数です。これを使えば、選択した変数だけをキープすることができます。
 
 ```{r}
 year_country_gdp <- select(gapminder, year, country, gdpPercap)
@@ -87,7 +87,7 @@ removing the `continent` column.
 smaller_gapminder_data <- select(gapminder, -continent)
 ```
 
-もし `year_country_gdp` を開いたら、year、country 及び gdpPercap しかないでしょう。 これまでは、 '普通の' 書き方を使いましたが、`dplyr` の強みは、複数の関数を パイプを使って、組み合わせられることです。 パイプの書き方は、これまでRで見てきたものとは、 全く違いますので、上記でしたことをパイプを使って、やってみましょう。
+もし `year_country_gdp` を開いたら、year、country 及び gdpPercap しかないでしょう。これまでは、 '普通の' 書き方を使いましたが、`dplyr` の強みは、複数の関数を パイプを使って、組み合わせられることです。パイプの書き方は、これまでRで見てきたものとは、 全く違いますので、上記でしたことをパイプを使って、やってみましょう。
 
 ```{r}
 year_country_gdp <- gapminder %>% select(year, country, gdpPercap)
@@ -161,7 +161,7 @@ year_country_lifeExp_Africa <- gapminder %>%
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-以前行ったように、gapminder データフレームを `filter()` 関数に引き渡し、 フィルターされた バージョンのgapminder データフレームを、 `select()` 関数に引き渡します。 注意： ここでは、操作手順がとても重要です。 まず 'select' を使うと、その前のステップで、大陸の変数が削除されているため、 filter で大陸の変数を見つけることができないことでしょう。
+以前行ったように、gapminder データフレームを `filter()` 関数に引き渡し、 フィルターされた バージョンのgapminder データフレームを、 `select()` 関数に引き渡します。注意： ここでは、操作手順がとても重要です。まず 'select' を使うと、その前のステップで、大陸の変数が削除されているため、 filter で大陸の変数を見つけることができないことでしょう。
 
 ## Using group\_by()
 
@@ -281,7 +281,7 @@ gdp_pop_bycontinents_byyear <- gapminder %>%
 A very common operation is to count the number of observations for each
 group. The `dplyr` package comes with two related functions that help with this.
 
-例えば、2002年のデータセットにある国の数を確認したい場合、 `count()` 関数が使えます。 興味のあるグループのひとつかいくつかの行の名前を取り、 `sort=TRUE` を加えることで、結果を降順に並べることもできます：
+例えば、2002年のデータセットにある国の数を確認したい場合、 `count()` 関数が使えます。興味のあるグループのひとつかいくつかの行の名前を取り、 `sort=TRUE` を加えることで、結果を降順に並べることもできます：
 
 ```{r}
 gapminder %>%
@@ -327,8 +327,7 @@ gdp_pop_bycontinents_byyear <- gapminder %>%
 
 ## 論理フィルター ifelse とmutate の併用
 
-新しい変数を作る時、論理条件を付けることができます。 似たような組み合わせの `mutate()` と `ifelse()` は、まさに必要な場面、つまり 新しいものを作る時に、フィルターすることができます。
-この簡単に読めるコードが、（データフレーム全体の次元を変えずに）あるデータを 排除するための早くて役に立つ方法であり、 与えられた条件によって値を更新する方法なのです。
+新しい変数を作る時、論理条件を付けることができます。似たような組み合わせの `mutate()` と `ifelse()` は、まさに必要な場面、つまり 新しいものを作る時に、フィルターすることができます。この簡単に読めるコードが、（データフレーム全体の次元を変えずに）あるデータを 排除するための早くて役に立つ方法であり、 与えられた条件によって値を更新する方法なのです。
 
 ```{r}
 ## keeping all data but "filtering" after a certain condition
@@ -364,7 +363,7 @@ install.packages('ggplot2')
 library("ggplot2")
 ```
 
-プロットのレッスンでは、 `ggplot2` を使って、ファセットパネルの層を加えることで、 複数パネルの図を示す方法を見ました。 以下が、（いくつかコメントを足してありますが）使用したコードです：
+プロットのレッスンでは、 `ggplot2` を使って、ファセットパネルの層を加えることで、 複数パネルの図を示す方法を見ました。以下が、（いくつかコメントを足してありますが）使用したコードです：
 
 ```{r}
 # Filter countries located in the Americas
@@ -376,7 +375,7 @@ ggplot(data = americas, mapping = aes(x = year, y = lifeExp)) +
   theme(axis.text.x = element_text(angle = 45))
 ```
 
-このコードは、正しいプロットを作りますが、他に使い道のない、変数（`starts.with` 及び `az.countries`）も作ります。 `dplyr` 関数のチェーンで、 `% %` を使って、 データをパイプしたように、 `ggplot()` へデータを引き渡すこともできます。 なぜならば `% %` は、関数の最初の引数を置き換えるため、 `ggplot()` 関数の中の、 `data =` 因数を指定する必要がありません。 `dplyr` と `ggplot2` 関数を組み合わせることで、同じ図を、新しい変数を作ったり、 データを修正することなく作成できます。
+このコードは、正しいプロットを作りますが、他に使い道のない、変数（`starts.with` 及び `az.countries`）も作ります。 `dplyr` 関数のチェーンで、 `% %` を使って、 データをパイプしたように、 `ggplot()` へデータを引き渡すこともできます。なぜならば `% %` は、関数の最初の引数を置き換えるため、 `ggplot()` 関数の中の、 `data =` 因数を指定する必要がありません。 `dplyr` と `ggplot2` 関数を組み合わせることで、同じ図を、新しい変数を作ったり、 データを修正することなく作成できます。
 
 ```{r}
 gapminder %>%
@@ -408,8 +407,7 @@ gapminder %>%
 
 ## 上級チャレンジ
 
-各大陸から無作為に選ばれた２つの国の2002年の平均余命を計算し、 大陸名を、逆の順番に並べましょう。 ヒント： `dplyr` 関数 `arrange()` 及び `sample_n()` を使いましょう。
-書き方は、他の dplyr 関数と同じです。
+各大陸から無作為に選ばれた２つの国の2002年の平均余命を計算し、 大陸名を、逆の順番に並べましょう。ヒント： `dplyr` 関数 `arrange()` 及び `sample_n()` を使いましょう。書き方は、他の dplyr 関数と同じです。
 
 :::::::::::::::  solution
 
