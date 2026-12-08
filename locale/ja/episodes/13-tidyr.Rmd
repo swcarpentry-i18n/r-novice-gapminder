@@ -22,7 +22,7 @@ gapminder <- read.csv("data/gapminder_data.csv", header = TRUE, stringsAsFactors
 gap_wide <- read.csv("data/gapminder_wide.csv", header = TRUE, stringsAsFactors = FALSE)
 ```
 
-研究者には「横長」データを「縦長」データに（又はその逆を）したいと 思うことがよくあります。 「縦長」形式とは：
+研究者には「横長」データを「縦長」データに（又はその逆を）したいと 思うことがよくあります。「縦長」形式とは：
 
 - 各列が変数
 - 各行が観測値
@@ -76,7 +76,7 @@ gapminder は、横長のみ、縦長のみ、又はその中間の形式でし�
 
 ## チャレンジ３の解答
 
-チャレンジ１の解答 元々の gapminder data.frame は、中間の形式です。 複数の観測変数（`pop`,`lifeExp`,`gdpPercap`）があるため、 縦長のみのデータとは言えません。
+チャレンジ１の解答 元々の gapminder data.frame は、中間の形式です。複数の観測変数（`pop`,`lifeExp`,`gdpPercap`）があるため、 縦長のみのデータとは言えません。
 
 :::::::::::::::::::::::::
 
@@ -131,7 +131,7 @@ gap_long <- gap_wide %>%
 str(gap_long)
 ```
 
-ここでは、以前 dplyr のレッスンの中で行ったようなパイプの書き方を使いました。 実は、tidyr と dplyr 関数は互換性があり、パイプで繋ぐことで、一緒に使うことが できるのです。
+ここでは、以前 dplyr のレッスンの中で行ったようなパイプの書き方を使いました。実は、tidyr と dplyr 関数は互換性があり、パイプで繋ぐことで、一緒に使うことが できるのです。
 
 We first provide to `pivot_longer()` a vector of column names that will be
 pivoted into longer format. We could type out all the observation variables, but
@@ -156,7 +156,7 @@ gap_long <- gap_wide %>%
 str(gap_long)
 ```
 
-これは、このデータフレームでは、取るに足らないことかもしれませんが、 １つの ID 変数と40の変則的な変数名を持つ観測変数がある場合も時にはあります。 柔軟性があることで、かなり時間が節約できるのです！
+これは、このデータフレームでは、取るに足らないことかもしれませんが、 １つの ID 変数と40の変則的な変数名を持つ観測変数がある場合も時にはあります。柔軟性があることで、かなり時間が節約できるのです！
 
 Now `obstype_year` actually contains 2 pieces of information, the observation
 type (`pop`,`lifeExp`, or `gdpPercap`) and the `year`. We can use the
@@ -206,7 +206,7 @@ names(gap_normal)
 names(gapminder)
 ```
 
-元々の `gapminder` と同じ次元を持つ、中間形式のデータフレーム `gap_normal` ができましたが、 変数の順番が違います。 このふたつが、 `all.equal()` かを調べる前に、これを直しましょう。
+元々の `gapminder` と同じ次元を持つ、中間形式のデータフレーム `gap_normal` ができましたが、 変数の順番が違います。このふたつが、 `all.equal()` かを調べる前に、これを直しましょう。
 
 ```{r}
 gap_normal <- gap_normal[, names(gapminder)]
@@ -255,8 +255,7 @@ str(gap_wide_new)
 
 ## チャレンジ３
 
-この一つ先に進み、 `gap_ludicrously_wide` を作り、国、年及び３つの行列に展開したデータを作りましょう。
-ヒント この新しいデータフレームには、５行しかありません。
+この一つ先に進み、 `gap_ludicrously_wide` を作り、国、年及び３つの行列に展開したデータを作りましょう。ヒント この新しいデータフレームには、５行しかありません。
 
 :::::::::::::::  solution
 
