@@ -26,7 +26,7 @@ source: Rmd
 gapminder <- read.csv("data/gapminder_data.csv", header = TRUE)
 ```
 
-分析したいデータセットが一つだけなら、ファイルを表計算ソフトで読み込み、単純な統計値をプロットした方が早いでしょう。 しかし、gapmider データは定期的に更新されるので、後から新しい情報を読み込み分析し直したくなります。 また、将来的には似たようなデータを違う場所から入手することもあるでしょう。
+分析したいデータセットが一つだけなら、ファイルを表計算ソフトで読み込み、単純な統計値をプロットした方が早いでしょう。しかし、gapmider データは定期的に更新されるので、後から新しい情報を読み込み分析し直したくなります。また、将来的には似たようなデータを違う場所から入手することもあるでしょう。
 
 この講義では関数の書き方を学ぶことで、同じ操作を一つのコマンドで繰り返せるようになります。
 
@@ -68,23 +68,22 @@ fahr_to_kelvin <- function(temp) {
 }
 ```
 
-`fahr_to_kelvin()` を定義するには、`fahr_to_kelvin` に `function` の出力を指定します。 引数の名前の一覧は括弧に中に書きます。   次に関数の[本文 (body)]({}/reference/#function-body) として 走らせた時の実行内容を波括弧 (`{}`) の中に記述します。 本文はスペース二つでインデントしておきます。 これによりコードの操作内容を変更せずに可読性を向上させます。
+`fahr_to_kelvin()` を定義するには、`fahr_to_kelvin` に `function` の出力を指定します。引数の名前の一覧は括弧に中に書きます。次に関数の[本文 (body)]({}/reference/#function-body) として 走らせた時の実行内容を波括弧 (`{}`) の中に記述します。本文はスペース二つでインデントしておきます。これによりコードの操作内容を変更せずに可読性を向上させます。
 
 It is useful to think of creating functions like writing a cookbook. First you define the "ingredients" that your function needs. In this case, we only need one ingredient to use our function: "temp". After we list our ingredients, we then say what we will do with them, in this case, we are taking our ingredient and applying a set of mathematical operators to it.
 
-関数を呼び出す時、引数に指定した値は関数内で用いられる変数に与えられます。 関数の中では関数を呼び出した相手に結果を送るために [return 文]({}/reference/#return-statement) を用います。
+関数を呼び出す時、引数に指定した値は関数内で用いられる変数に与えられます。関数の中では関数を呼び出した相手に結果を送るために [return 文]({}/reference/#return-statement) を用います。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
 ## ヒント
 
 return 文が不要なことは R の変わった特徴の一つです。
-R では関数の本文の最終行に記述された変数が自動的に返り値になります。 しかし、わかりやすくするために return 文を明示的に記述します。
+R では関数の本文の最終行に記述された変数が自動的に返り値になります。しかし、わかりやすくするために return 文を明示的に記述します。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-関数を実行してみましょう。
-自分の関数を呼び出す方法は他の関数を呼び出す方法と同じです。
+関数を実行してみましょう。自分の関数を呼び出す方法は他の関数を呼び出す方法と同じです。
 
 ```{r}
 # 水の凝固点 fahr_to_kelvin(32)
@@ -168,13 +167,11 @@ fahr_to_celsius <- function(temp) {
 
 ## 幕間: 防衛的プログラミング
 
-関数を書くことで R のコードを効率的に再利用したりモジュール化する方法を理解し始めたところですが、 関数は想定した用途でのみ機能するように確実に設計することが重要です。 関数の引数を検査することは 防衛的プログラミング の考え方に繋がります。
-防衛的プログラミングでは状況を頻繁に検査し何かおかしなことがあればエラーを返すことを推奨します。 このような検査は、プログラム実行を継続する前に現状が `TRUE` であることをアサート（表明・断言）するので、アサーション文と呼ばれます。
-アサーション文により、エラーがどこで起きているか分かりやすくなりデバッグが容易になります。
+関数を書くことで R のコードを効率的に再利用したりモジュール化する方法を理解し始めたところですが、 関数は想定した用途でのみ機能するように確実に設計することが重要です。関数の引数を検査することは 防衛的プログラミング の考え方に繋がります。防衛的プログラミングでは状況を頻繁に検査し何かおかしなことがあればエラーを返すことを推奨します。このような検査は、プログラム実行を継続する前に現状が `TRUE` であることをアサート（表明・断言）するので、アサーション文と呼ばれます。アサーション文により、エラーがどこで起きているか分かりやすくなりデバッグが容易になります。
 
 ### `stopifnot()` を用いて状態を検査しましょう
 
-華氏をケルビンに変換する `fahr_to_kelvin()` 関数について再検討してみましょう。 この関数の定義は以下の通りです。
+華氏をケルビンに変換する `fahr_to_kelvin()` 関数について再検討してみましょう。この関数の定義は以下の通りです。
 
 ```{r}
 fahr_to_kelvin <- function(temp) {
@@ -200,11 +197,11 @@ fahr_to_kelvin <- function(temp) {
 }
 ```
 
-複数の状態や引数を検査する必要があると、全てを検査するためのコードは何行にも渡ります。 幸いなことに R は `stopifnot` という便利な関数を提供しています。 `TRUE` と評価されるべき要件を必要なだけ列挙すると、 `stopifnot()` は一つでも `FALSE` がある場合にエラーを返します。 検査項目を列挙すると、追加のドキュメント化という2つ目の目的としても機能します。
+複数の状態や引数を検査する必要があると、全てを検査するためのコードは何行にも渡ります。幸いなことに R は `stopifnot` という便利な関数を提供しています。 `TRUE` と評価されるべき要件を必要なだけ列挙すると、 `stopifnot()` は一つでも `FALSE` がある場合にエラーを返します。検査項目を列挙すると、追加のドキュメント化という2つ目の目的としても機能します。
 
 `stopifnot()` を用いて `fahr_to_kelvin()` に入力を検査するアサーション文を追加し、 防衛的プログラミングに挑戦しましょう。
 
-`temp` が数値ベクトルであることをアサートしたいとします。 以下のようにしましょう。
+`temp` が数値ベクトルであることをアサートしたいとします。以下のようにしましょう。
 
 ```{r}
 fahr_to_kelvin <- function(temp) {
@@ -260,9 +257,9 @@ fahr_to_celsius <- function(temp) {
 # データセットを受け取り、人口の列と一人あたりのGDPをかけます。 calcGDP <- function(dat) { gdp <- dat$pop dat$gdpPercap return(gdp}
 ```
 
-`calcGDP()` を定義するために、`function` の結果を `calcGDP` に代入します。 引数の名前の一覧は括弧に中に書きます。 次に、本文 -- 関数を読んだ時に実行される命令文 -- は波括弧 (`{}`) の中に書きます。
+`calcGDP()` を定義するために、`function` の結果を `calcGDP` に代入します。引数の名前の一覧は括弧に中に書きます。次に、本文 -- 関数を読んだ時に実行される命令文 -- は波括弧 (`{}`) の中に書きます。
 
-本文中の命令文は2つのスペースでインデントしました。 これにより関数の動作に影響を及ぼさずに可読性を向上できます。
+本文中の命令文は2つのスペースでインデントしました。これにより関数の動作に影響を及ぼさずに可読性を向上できます。
 
 関数を呼び出す時に、関数に渡した値は引数に指定され、 関数の本文中における変数になります。
 
@@ -317,7 +314,7 @@ calcGDP(gapminder, year=2007, country="Australia")
 calcGDP <- function(dat, year=NULL, country=NULL) {
 ```
 
-ここで `year` と `country` の二つの引数を追加しました。 `=` 演算子を関数定義時に用いることで、両者の 既定値 には `NULL` を指定しています。 これにより、ユーザーが値を指定しない限り、これらの引数の値は `NULL` になることを意味します。
+ここで `year` と `country` の二つの引数を追加しました。 `=` 演算子を関数定義時に用いることで、両者の 既定値 には `NULL` を指定しています。これにより、ユーザーが値を指定しない限り、これらの引数の値は `NULL` になることを意味します。
 
 ```{r, eval=FALSE}
   if(!is.null(year)) {
@@ -361,7 +358,7 @@ body of the function, stay inside the body of the function.
 
 Another important concept is scoping: any variables (or functions!) you
 create or modify inside the body of a function only exist for the lifetime
-of the function's execution. 関数の本文中で作成したり変更したいかなる変数 (関数を含む！) は、 関数を実行している間だけ存在します。`calcGDP()` を呼んだ時に、 `dat`、`gdp`、そして `new` という変数は関数の本文中でのみ存在します。 対話的な R のセッションにおいて同名の変数が存在していたとして、 それらは関数実行時に変更されることはありません。
+of the function's execution. 関数の本文中で作成したり変更したいかなる変数 (関数を含む！) は、 関数を実行している間だけ存在します。`calcGDP()` を呼んだ時に、 `dat`、`gdp`、そして `new` という変数は関数の本文中でのみ存在します。対話的な R のセッションにおいて同名の変数が存在していたとして、 それらは関数実行時に変更されることはありません。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -445,7 +442,7 @@ fence(text=best_practice, wrapper="***")
 
 ## ヒント
 
-R より複雑な演算を行う時に利用できる変わった機能があります。 ここでは発展的な概念を知っておく必要のあることは書きません。 将来的に R で関数を書くことに慣れたら、 [R Language Manual][man] や Hadley Wickham による [Advanced R Programming][adv-r] のこの\[章]\[]を読んで学んで下さい。
+R より複雑な演算を行う時に利用できる変わった機能があります。ここでは発展的な概念を知っておく必要のあることは書きません。将来的に R で関数を書くことに慣れたら、 [R Language Manual][man] や Hadley Wickham による [Advanced R Programming][adv-r] のこの\[章]\[]を読んで学んで下さい。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -466,7 +463,7 @@ like this:
 2. Comment parts of the function to document its behaviour
 3. Load in the source file
 4. Experiment with it in the console to make sure it behaves
- as you expect
+  as you expect
 5. Make any necessary bug fixes
 6. Rinse and repeat.
 
