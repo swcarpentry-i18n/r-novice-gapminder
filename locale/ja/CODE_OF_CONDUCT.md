@@ -1,5 +1,5 @@
 ---
-title: Contributor Code of Conduct
+title: "Contributor Code of Conduct"
 ---
 
 プロジェクト貢献者・保持者は、 [カーペントリーの行動規範](https://carpentries-coc.readthedocs.io/ja/latest/topic_folders/policies/code-of-conduct.html)に基づき行動することを誓います。
