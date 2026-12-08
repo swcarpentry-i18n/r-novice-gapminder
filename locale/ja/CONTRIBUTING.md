@@ -4,7 +4,7 @@
 
 ### 貢献する方法
 
-このプロジェクトに貢献することにより、 自身が提供したコンテンツを[私達のライセンス](License.md)に基づき配布する事に同意するものとします。 ご協力と引き換えに、 私達はあなたが提供する変更点・問題点などを検討し、 できるだけ早くコミュニティーの一員になれるよう尽力いたします。 Everyone involved in [The Carpentries][cp-site] agrees to abide by
+このプロジェクトに貢献することにより、 自身が提供したコンテンツを[私達のライセンス](License.md)に基づき配布する事に同意するものとします。ご協力と引き換えに、 私達はあなたが提供する変更点・問題点などを検討し、 できるだけ早くコミュニティーの一員になれるよう尽力いたします。 Everyone involved in [The Carpentries][cp-site] agrees to abide by
 our [code of conduct](CODE_OF_CONDUCT.md).
 
 ### 貢献する方法
@@ -14,7 +14,7 @@ our [code of conduct](CODE_OF_CONDUCT.md).
 1. If you do not have a [GitHub][github] account, you can [send us comments by
    email][contact]. ですが、 以下の方法であればメールよりも早急に対応できる場合がありますので、そちらをお勧め致します。
 
-2. またはアカウントを[新たに作る][github-join]気がある方で、 あまりGitに詳しくない・使い慣れていない方は、 質問・提案などを\[新しいイシュー]\[new-issue]として開いて下さい。 イシューを開くことによって、コミュニティーから誰かをそのイシューに割り当て、 スレッド化したディスカッションとして質問・提案に応答させていただくことができます。
+2. またはアカウントを[新たに作る][github-join]気がある方で、 あまりGitに詳しくない・使い慣れていない方は、 質問・提案などを\[新しいイシュー]\[new-issue]として開いて下さい。イシューを開くことによって、コミュニティーから誰かをそのイシューに割り当て、 スレッド化したディスカッションとして質問・提案に応答させていただくことができます。
 
 3. If you are comfortable with Git, and would like to add or change material,
    you can submit a pull request (PR). プルリクエストを使った提出方法は、[下記に記載されています](#using-github)。 For inspiration about changes that need to
@@ -31,8 +31,7 @@ documentation][template-doc].
 
 ### 貢献していただきたい個所
 
-新しい例を書く、すでにある例の改善、 ドキュメントのアップデート、 不明瞭な点、欠点、「動作に不具合がある」といった \[バグの報告]\[new-issue]など、 様々な方法で貢献していただくことができます。
-どういったイシューを開いたら良いかわからない場合は、 [このリポジトリのイシュー][issues]、 [Data Carpentryのイシュー][dc-issues]、 もしくは[Software Carpentryのイシュー][swc-issues]を見てみて下さい。
+新しい例を書く、すでにある例の改善、 ドキュメントのアップデート、 不明瞭な点、欠点、「動作に不具合がある」といった \[バグの報告]\[new-issue]など、 様々な方法で貢献していただくことができます。どういったイシューを開いたら良いかわからない場合は、 [このリポジトリのイシュー][issues]、 [Data Carpentryのイシュー][dc-issues]、 もしくは[Software Carpentryのイシュー][swc-issues]を見てみて下さい。
 
 Comments on issues and reviews of pull requests are just as welcome: we are
 smarter together than we are on our own. すでにあるイシューへのコメントや、プルリクエストのレビューなども歓迎いたします。 皆さんで協力したほうが、良い結果につながります。 また、新しく加入された方の意見やレビューなどは特に重要視しています。 レッスンの資料を幾度となく見てきた方は特に見落としがちなのですが、 私達が提供している資料・コンテンツは、初めて資料を見る方などには、理解するのに時間が掛かる場合があるので、 通常とは違う視点からの意見は大変貴重なのです。
@@ -53,7 +52,7 @@ three.
 
 ### GitHubの使い方
 
-GitHubから資料を提供したい場合は、 [GitHubでオープンソース・プロジェクトに貢献する方法][how-contribute] を参照して下さい。 私達は[GitHub flow][github-flow]を使って変更点などを管理しています：
+GitHubから資料を提供したい場合は、 [GitHubでオープンソース・プロジェクトに貢献する方法][how-contribute] を参照して下さい。私達は[GitHub flow][github-flow]を使って変更点などを管理しています：
 
 1. 自身が持っているオリジナルのリポジトリのコピー(フォーク)に新しいブランチを作り、そのブランチで内容を変更します。
 2. 作ったブランチ内で変更点をコミットします。
@@ -63,7 +62,7 @@ GitHubから資料を提供したい場合は、 [GitHubでオープンソース
 
 NB: The published copy of the lesson is usually in the `main` branch.
 
-全てのレッスンには二人のメインテイナーがおり、彼・彼女らがイシューやプルリクエストを管理・見直す、 もしくはその他のメンバーに、一緒に見直すように声をかけます。 メインテイナー達はコミュニティーのボランティアですので、 最終的に何を変更するかの決定権は、メインテイナーに委ねられています。
+全てのレッスンには二人のメインテイナーがおり、彼・彼女らがイシューやプルリクエストを管理・見直す、 もしくはその他のメンバーに、一緒に見直すように声をかけます。メインテイナー達はコミュニティーのボランティアですので、 最終的に何を変更するかの決定権は、メインテイナーに委ねられています。
 
 ### その他の資料
 
