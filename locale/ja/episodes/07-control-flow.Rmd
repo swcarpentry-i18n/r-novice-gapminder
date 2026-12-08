@@ -24,8 +24,7 @@ gapminder <- read.csv("data/gapminder_data.csv", header = TRUE)
 set.seed(10)
 ```
 
-コードを書く際、実行の流れを制御する必要がよくあります。 これは、ある条件、または一連の条件が満たされたときに実行されるようにすればできます。
-あるいは、決まった回数実行されるよう設定することもできます。
+コードを書く際、実行の流れを制御する必要がよくあります。これは、ある条件、または一連の条件が満たされたときに実行されるようにすればできます。あるいは、決まった回数実行されるよう設定することもできます。
 
 There are several ways you can control flow in R.
 For conditional statements, the most commonly used approaches are the constructs:
@@ -190,9 +189,7 @@ ifelse(y < 0, "y is a negative number", "y is either positive or zero")
 
 ## ヒント：`any()` と `all()`
 
-`any()` 関数は、ベクトルの中に少なくとも１つ `TRUE` の値がある場合、 `TRUE` を返し、 そうでない場合は、 `FALSE` を返します。
-これは、 `%in%` 演算子でも同様に使えます。
-関数 `all()` は、その名前が示唆しているように、ベクトル内の全ての値が `TRUE` である時のみ、 `TRUE` となります。
+`any()` 関数は、ベクトルの中に少なくとも１つ `TRUE` の値がある場合、 `TRUE` を返し、 そうでない場合は、 `FALSE` を返します。これは、 `%in%` 演算子でも同様に使えます。関数 `all()` は、その名前が示唆しているように、ベクトル内の全ての値が `TRUE` である時のみ、 `TRUE` となります。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -275,8 +272,7 @@ store the results in the appropriate location.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-よりよい方法は、（空の）出力オブジェクトを、値を埋める前に宣言することです。
-この例では、より複雑に見えますが、より効率的です。
+よりよい方法は、（空の）出力オブジェクトを、値を埋める前に宣言することです。この例では、より複雑に見えますが、より効率的です。
 
 ```{r}
 output_matrix <- matrix(nrow = 5, ncol = 5)
@@ -296,7 +292,7 @@ output_vector2
 
 ## ヒント：while ループ
 
-時には、ある条件が満たされるまで繰り返す必要があります。 これは、 `while()` ループを使えばできます。
+時には、ある条件が満たされるまで繰り返す必要があります。これは、 `while()` ループを使えばできます。
 
 ```{r, eval=FALSE}
 while(this condition is true){
@@ -419,8 +415,7 @@ for (iContinent in unique(gapminder$continent)) {
 ```
 
 **Step 3**: The exercise only wants the output printed if the average life expectancy is less than 50 or greater than 50.
-ゆえに、結果を表示させる前に `if` 条件をつけて、演算された平均余命が基準値以上か、基準値未満かを判別し、結果によって正しい出力を表示させる必要があります。
-これを踏まえて、上の (3) を修正する必要があります： 3a.
+ゆえに、結果を表示させる前に `if` 条件をつけて、演算された平均余命が基準値以上か、基準値未満かを判別し、結果によって正しい出力を表示させる必要があります。これを踏まえて、上の (3) を修正する必要があります： 3a.
 
 3a. If the calculated life expectancy is less than some threshold (50 years), return the continent and a statement that life expectancy is less than threshold, otherwise return the continent and a statement that life expectancy is greater than threshold:
 
@@ -448,7 +443,7 @@ for (iContinent in unique(gapminder$continent)) {
 
 ## チャレンジ４
 
-チャレンジ３のスクリプトをそれぞれの国ごとにループする形に直してください。 今回は、平均余命は50歳未満か、50歳以上70歳未満か、70歳以上かを 表示しましょう。
+チャレンジ３のスクリプトをそれぞれの国ごとにループする形に直してください。今回は、平均余命は50歳未満か、50歳以上70歳未満か、70歳以上かを 表示しましょう。
 
 :::::::::::::::  solution
 
